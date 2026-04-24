@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go version *)",
+      "Read(//usr/local/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(brew list *)",
+      "Bash(command -v go1.22 go1.23 go1.21)",
+      "Bash(brew --version)",
+      "Bash(brew info *)",
+      "Bash(brew install *)",
+      "Bash(go mod *)",
+      "Bash(go build *)",
+      "Bash(go vet *)",
+      "Bash(go test *)",
+      "Bash(go tool *)",
+      "Bash(mkdir -p /tmp/todarchy-smoke)",
+      "Read(//tmp/todarchy-smoke/**)",
+      "Bash(curl -sf http://127.0.0.1:18080/healthz)",
+      "Bash(curl -s http://127.0.0.1:18080/healthz)",
+      "Bash(curl -sSI http://127.0.0.1:18080/doc/p_smoke)",
+      "Bash(curl -sS -D - -o /dev/null http://127.0.0.1:18080/doc/p_smoke)",
+      "Bash(kill %1)",
+      "Bash(kill bjpf5ah04 *)",
+      "Bash(pkill -f '/tmp/todarchy-smoke/server')",
+      "Bash(rm -f /tmp/todarchy-smoke/smoke.db*)",
+      "Bash(TODARCHY_ADDR=:18080 TODARCHY_DB_PATH=/tmp/todarchy-smoke/smoke.db TODARCHY_ADMIN_TOKEN=testtoken /tmp/todarchy-smoke/server)",
+      "Bash(BASE=http://127.0.0.1:18080 echo \"=== oversized \\(6 MiB with default 5 MiB cap\\) ===\" dd if=/dev/zero bs=1m count=6)",
+      "Bash(TODARCHY_ADDR=:18080 TODARCHY_DB_PATH=/tmp/todarchy-smoke/smoke.db /tmp/todarchy-smoke/server *)",
+      "Bash(curl -sS http://127.0.0.1:18080/doc/p_persist)"
+    ]
+  }
+}

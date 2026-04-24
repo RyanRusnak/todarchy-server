@@ -1,0 +1,12 @@
+/data/
+/bin/
+/dist/
+*.db
+*.db-wal
+*.db-shm
+*.test
+*.out
+coverage.*
+.DS_Store
+.idea/
+.vscode/

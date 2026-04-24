@@ -1,0 +1,14 @@
+services:
+  todarchy:
+    image: ghcr.io/YOUR_USER/todarchy-server:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      TODARCHY_DB_PATH: /data/todarchy.db
+      # TODARCHY_MAX_DOC_BYTES: 5242880
+      # TODARCHY_CORS_ORIGIN: "*"
+      # TODARCHY_LOG_LEVEL: info
+      # TODARCHY_ADMIN_TOKEN: "change-me-or-leave-unset"
