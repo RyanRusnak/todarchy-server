@@ -1,0 +1,37 @@
+# Fly.io deployment config. Edit `app` and `primary_region` before first deploy.
+# App names are global on Fly — pick something unique.
+# Regions: https://fly.io/docs/reference/regions/ (iad=Ashburn, sjc=San Jose, fra=Frankfurt, lhr=London, syd=Sydney)
+
+app            = "todarchy-ryanrusnak"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  TODARCHY_DB_PATH  = "/data/todarchy.db"
+  TODARCHY_ADDR     = ":8080"
+  TODARCHY_LOG_LEVEL = "info"
+
+[[mounts]]
+  source      = "todarchy_data"
+  destination = "/data"
+
+[http_service]
+  internal_port        = 8080
+  force_https          = true
+  auto_stop_machines   = "stop"
+  auto_start_machines  = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period  = "10s"
+    interval      = "30s"
+    method        = "GET"
+    path          = "/healthz"
+    protocol      = "http"
+    timeout       = "5s"
+
+[[vm]]
+  size   = "shared-cpu-1x"
+  memory = "256mb"
